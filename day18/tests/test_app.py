@@ -24,6 +24,30 @@ def test_api_answers_from_the_faq():
     }
 
 
+def test_api_answers_character_questions_from_the_faq():
+    client = app.test_client()
+    examples = [
+        (
+            "Who is Tony Stark?",
+            "Tony Stark is a playboy and a genius.",
+            "Tony Stark",
+        ),
+        (
+            "Who is Captain America?",
+            "Captain America is a warrior and a good Avenger who can lead "
+            "the Avengers team.",
+            "Captain America",
+        ),
+    ]
+
+    for question, answer, source in examples:
+        response = client.post("/api/ask", json={"question": question})
+
+        assert response.status_code == 200
+        assert response.get_json()["answer"] == answer
+        assert response.get_json()["source"] == source
+
+
 def test_api_rejects_an_empty_question():
     response = app.test_client().post("/api/ask", json={"question": "  "})
 

@@ -27,3 +27,9 @@ Visitors may meet students in the visitor room from 4:00 pm to 6:00 pm on weeken
 ## Bonafide certificate
 Request a bonafide certificate at the college office.
 It is ready in two working days.
+
+## Tony Stark
+Tony Stark is a playboy and a genius.
+
+## Captain America
+Captain America is a warrior and a good Avenger who can lead the Avengers team.
